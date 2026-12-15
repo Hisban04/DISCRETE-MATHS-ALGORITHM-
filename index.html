@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Finder | Graph Algorithm Visualizer</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="logo">✈</div><div><b>FLIGHT FINDER</b><small>INTELLIGENT AIRLINE ROUTE OPTIMIZATION</small></div><span class="project-tag">DISCRETE MATHEMATICS · SEMESTER 3</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">INTERACTIVE GRAPH & TREE ALGORITHM PROJECT</p><h1>Find your <em>best route.</em></h1><p>Explore airport connections and compare BFS, DFS and Dijkstra's algorithm.</p></div><div class="hero-plane">✈</div></section>
+<section class="stats">
+<div><small>AIRPORTS / VERTICES</small><b id="airportCount">14</b><span>Graph vertices (V)</span></div>
+<div><small>ROUTES / EDGES</small><b id="routeCount">54</b><span>Directed connections (E)</span></div>
+<div><small>ALGORITHMS</small><b>03</b><span>BFS · DFS · Dijkstra</span></div>
+</section>
+<section class="layout">
+<aside class="panel controls">
+<div class="section-title"><span>01</span><div><h2>Plan your journey</h2><p>Choose departure and destination.</p></div></div>
+<label for="source">DEPARTURE AIRPORT</label><select id="source"></select>
+<label for="destination">DESTINATION AIRPORT</label><select id="destination"></select>
+<div class="line"></div>
+<div class="section-title"><span>02</span><div><h2>Choose algorithm</h2><p>Each algorithm solves a different problem.</p></div></div>
+<div class="choices">
+<label class="choice active"><input type="radio" name="algorithm" value="dijkstra" checked><i></i><span><b>Dijkstra</b><small>Minimum total distance</small></span></label>
+<label class="choice"><input type="radio" name="algorithm" value="bfs"><i></i><span><b>BFS</b><small>Fewest flight connections</small></span></label>
+<label class="choice"><input type="radio" name="algorithm" value="dfs"><i></i><span><b>DFS</b><small>First path found by deep exploration</small></span></label>
+</div>
+<button class="primary" id="run">Run algorithm →</button><button class="light" id="reset">Reset</button>
+<p class="hint">Distances are calculated from airport coordinates using the Haversine formula. This is an educational network, not a live flight booking service.</p>
+</aside>
+<section class="panel graph-panel">
+<div class="panel-head"><div><small>NETWORK OVERVIEW</small><h2>Airport connection graph</h2></div><span class="live"><i></i> INTERACTIVE GRAPH</span></div>
+<svg id="graph" viewBox="0 0 820 470" aria-label="Airport graph"></svg>
+<div class="legend"><span><i class="origin"></i>Departure</span><span><i class="dest"></i>Destination</span><span><i class="visited"></i>Visited</span><span><i class="edgekey"></i>Connection</span><span><i class="pathkey"></i>Selected path</span></div>
+</section></section>
+<section class="manage panel">
+<div class="panel-head"><div><small>LIVE GRAPH INPUT</small><h2>Manage airports and connections</h2><p>Add or remove data; algorithms recalculate on the updated graph.</p></div><span class="tag">DYNAMIC DATA</span></div>
+<div class="manage-grid">
+<form id="airportForm"><h3>Add an airport</h3><input id="newCode" placeholder="IATA code (e.g. AUH)" maxlength="3" required><input id="newCity" placeholder="City name" required><input id="newCountry" placeholder="Country" required><div class="two"><input id="newLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" required><input id="newLon" type="number" step="any" min="-180" max="180" placeholder="Longitude" required></div><button class="light" type="submit">Add airport</button></form>
+<form id="routeForm"><h3>Add a directed flight connection</h3><select id="routeFrom" required></select><select id="routeTo" required></select><button class="light" type="submit">Add connection</button><p class="hint">The reverse connection is not added automatically.</p></form>
+<div class="data-tools"><h3>Load or restore dataset</h3><label class="upload">Import airport CSV<input id="airportFile" type="file" accept=".csv,text/csv"></label><label class="upload">Import route CSV<input id="routeFile" type="file" accept=".csv,text/csv"></label><button id="restore" class="light">Restore included dataset</button><p class="hint">CSV headers: airports = iata, airport_name, city, country, latitude, longitude. Routes = source_iata, destination_iata.</p></div>
+</div><div id="dataMessage" class="data-message" aria-live="polite">Included educational dataset loaded.</div>
+</section>
+<section class="outputs">
+<article class="panel output"><div class="panel-head"><div><small>ALGORITHM OUTPUT</small><h2>Route results</h2></div><span id="status" class="tag">READY</span></div><div id="result" class="placeholder">Select two airports and run an algorithm to see the result.</div></article>
+<article class="panel output"><div class="panel-head"><div><small>EXECUTION TRACE</small><h2>Step-by-step visualization</h2></div><span id="stepCount" class="tag">0 STEPS</span></div><div id="trace" class="trace placeholder">Algorithm execution steps appear here.</div><div class="step-buttons"><button id="prev" class="light" disabled>← Previous</button><button id="next" class="light" disabled>Next →</button></div></article>
+</section>
+<section class="panel theory"><small>ALGORITHM GUIDE</small><h2>Three algorithms. Three approaches.</h2><div class="theory-grid">
+<article><b>01 · BFS</b><h3>Breadth First Search</h3><p>Uses a queue and explores neighbours level by level. In an unweighted graph it finds the route with the fewest edges.</p><strong>O(V + E)</strong></article>
+<article><b>02 · DFS</b><h3>Depth First Search</h3><p>Uses recursion to follow one branch deeply before backtracking. It finds a path, but does not guarantee the shortest route.</p><strong>O(V + E)</strong></article>
+<article><b>03 · DIJKSTRA</b><h3>Shortest Weighted Path</h3><p>Repeatedly selects the unvisited airport with the smallest known distance and relaxes its outgoing edges.</p><strong>O(V² + E) here</strong></article>
+</div><p class="hint">The Dijkstra implementation uses a simple scan to select the next minimum-distance vertex. With a priority queue, a common implementation is O((V + E) log V).</p></section>
+<footer><span>FLIGHT FINDER · DISCRETE MATHEMATICS</span><span>Educational use only · No live schedules or booking</span></footer>
+</main><script src="script.js"></script>
+</body></html>
